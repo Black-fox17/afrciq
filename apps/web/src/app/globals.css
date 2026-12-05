@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* AFRCIQ Brand System: Warm Sand, Deep Savannah Forest, Terracotta Ember, Sunbeam Ochre */
+  --color-sand: #faf6f0;
+  --color-sand-deep: #f2ebe1;
+  --color-surface: #ffffff;
+
+  --color-forest: #14332b;
+  --color-forest-soft: #1e473c;
+  --color-sage: #dcebe3;
+
+  --color-ember: #e05a2b;
+  --color-ember-hover: #c94b20;
+  --color-ember-soft: #fdece5;
+
+  --color-ochre: #f4b942;
+  --color-ochre-soft: #fdf4dc;
+
+  --color-ink: #161b19;
+  --color-ink-muted: #68655e;
+  --color-ink-subtle: #999389;
+
+  --color-border: #e7dfd4;
+  --color-border-strong: #d6cbbd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-ember-soft);
+    color: var(--color-forest);
+  }
+}
+
+.bg-dot-sand {
+  background-image: radial-gradient(rgba(20, 51, 43, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
