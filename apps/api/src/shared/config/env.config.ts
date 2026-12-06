@@ -14,6 +14,7 @@ const ApiEnvSchema = z.object({
     .transform((value) => value === 'true'),
   RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(100),
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1000).default(60_000),
+  SESSION_TTL_SECONDS: z.coerce.number().int().min(300).max(2_592_000).default(604_800),
 });
 
 export type ApiEnvConfig = z.infer<typeof ApiEnvSchema>;

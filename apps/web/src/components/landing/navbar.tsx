@@ -40,13 +40,13 @@ export function Navbar() {
 
         <div className="hidden items-center gap-4 md:flex">
           <a
-            href="#start"
+            href="/login"
             className="text-sm font-medium text-forest transition-colors hover:text-ember"
           >
             Sign in
           </a>
           <a
-            href="#start"
+            href="/signup"
             className="rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_-6px_rgba(224,90,43,0.55)] transition-all hover:-translate-y-0.5 hover:bg-ember-hover"
           >
             Get started
@@ -82,7 +82,7 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="#start"
+              href="/signup"
               onClick={() => {
                 setMobileMenuOpen(false);
               }}

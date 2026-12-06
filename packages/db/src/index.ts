@@ -1,3 +1,5 @@
+export { and, asc, desc, eq, gt, inArray, isNull, lt } from 'drizzle-orm';
+
 export {
   createDatabaseConnection,
   type AfrciqDatabase,
@@ -12,6 +14,7 @@ export {
   opportunities,
   opportunityTypeEnum,
   schema,
+  sessions,
   userRoleEnum,
   users,
 } from './schema.js';

@@ -37,3 +37,21 @@ export {
 } from './events.js';
 
 export { err, ok, type DomainError, type Result, type ValidationFieldError } from './result.js';
+
+export {
+  ApiErrorResponseSchema,
+  AuthenticatedUserSchema,
+  AuthResponseSchema,
+  CsrfTokenResponseSchema,
+  EmailSchema,
+  FullNameSchema,
+  LoginRequestSchema,
+  PasswordSchema,
+  SignupRequestSchema,
+  type ApiErrorResponse,
+  type AuthenticatedUser,
+  type AuthResponse,
+  type CsrfTokenResponse,
+  type LoginRequest,
+  type SignupRequest,
+} from './auth.js';

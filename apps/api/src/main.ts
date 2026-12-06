@@ -37,6 +37,7 @@ async function bootstrap(): Promise<void> {
     origin: env.API_CORS_ORIGIN,
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'x-csrf-token'],
   });
 
   await app.register(cookie);
