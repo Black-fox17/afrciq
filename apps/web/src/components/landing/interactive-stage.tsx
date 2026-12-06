@@ -73,18 +73,18 @@ export function InteractiveStage() {
       : CURATED_ROLES.filter((role) => role.track === trackFilter);
 
   return (
-    <div className="overflow-hidden rounded-[2rem] bg-forest p-6 text-sand shadow-[0_24px_64px_-20px_rgba(20,51,43,0.35)] sm:p-10 lg:p-12">
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        {/* Left minimalist vertical selector (Fantik Studio inspiration) */}
+    <div className="overflow-hidden rounded-[1.75rem] bg-forest p-4 text-sand shadow-[0_24px_64px_-20px_rgba(20,51,43,0.35)] sm:rounded-[2rem] sm:p-8 lg:p-12">
+      <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* Left selector: 3-col segmented control on mobile, vertical rail on desktop */}
         <div className="lg:col-span-4">
-          <h2 className="text-3xl font-bold tracking-[-0.03em] text-sand sm:text-4xl">
+          <h2 className="px-1 text-2xl font-bold tracking-[-0.03em] text-sand sm:text-3xl lg:px-0 lg:text-4xl">
             Three steps.
             <br />
             <span className="text-sand/50">Zero guesswork.</span>
           </h2>
 
           <div
-            className="mt-8 flex flex-row gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-3 lg:overflow-visible"
+            className="mt-5 grid grid-cols-3 gap-1.5 rounded-2xl bg-white/[0.06] p-1.5 sm:mt-7 lg:mt-8 lg:flex lg:flex-col lg:gap-3 lg:bg-transparent lg:p-0"
             role="tablist"
             aria-label="AFRCIQ experience stages"
           >
@@ -99,21 +99,21 @@ export function InteractiveStage() {
                   onClick={() => {
                     setActiveStage(tab.key);
                   }}
-                  className={`group flex shrink-0 items-center gap-4 rounded-2xl px-4 py-3.5 text-left transition-all lg:w-full ${
+                  className={`group flex flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-2.5 text-center transition-all lg:w-full lg:flex-row lg:items-center lg:justify-start lg:gap-4 lg:rounded-2xl lg:px-4 lg:py-3.5 lg:text-left ${
                     isSelected
                       ? 'bg-sand text-forest shadow-md'
-                      : 'bg-white/[0.04] text-sand/70 hover:bg-white/[0.08] hover:text-sand'
+                      : 'text-sand/70 hover:bg-white/[0.08] hover:text-sand lg:bg-white/[0.04]'
                   }`}
                 >
                   <span
-                    className={`font-mono text-xs font-medium ${
+                    className={`font-mono text-[10px] font-medium lg:text-xs ${
                       isSelected ? 'text-ember' : 'text-sand/40'
                     }`}
                   >
                     {tab.index}
                   </span>
-                  <div>
-                    <p className="text-sm font-semibold">{tab.label}</p>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold sm:text-sm">{tab.label}</p>
                     <p
                       className={`hidden text-xs lg:block ${
                         isSelected ? 'text-forest/70' : 'text-sand/45'
@@ -130,15 +130,15 @@ export function InteractiveStage() {
 
         {/* Right visual product stage */}
         <div className="lg:col-span-8">
-          <div className="rounded-3xl bg-sand p-6 text-ink shadow-xl sm:p-8">
+          <div className="rounded-2xl bg-sand p-4 text-ink shadow-xl sm:rounded-3xl sm:p-7">
             {activeStage === 'clarity' && activePersona && (
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-2 text-sm font-semibold text-forest">
-                    <Sparkles className="h-4 w-4 text-ember" aria-hidden="true" />
+                    <Sparkles className="h-4 w-4 shrink-0 text-ember" aria-hidden="true" />
                     <span>Your Career Matches</span>
                   </div>
-                  <div className="flex gap-1.5 rounded-full bg-sand-deep p-1">
+                  <div className="grid grid-cols-3 gap-1 rounded-full bg-sand-deep p-1 sm:inline-flex">
                     {PERSONA_OPTIONS.map((persona) => {
                       const active = persona.id === activePersona.id;
                       return (
@@ -148,7 +148,7 @@ export function InteractiveStage() {
                           onClick={() => {
                             setPersonaId(persona.id);
                           }}
-                          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                          className={`truncate rounded-full px-2.5 py-1.5 text-[11px] font-medium transition-colors sm:px-3 sm:py-1 sm:text-xs ${
                             active
                               ? 'bg-forest text-sand'
                               : 'text-ink-muted hover:text-forest'
@@ -161,16 +161,16 @@ export function InteractiveStage() {
                   </div>
                 </div>
 
-                <div className="mt-6 space-y-4">
+                <div className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
                   {activePersona.matches.map((match, idx) => (
                     <div
                       key={match.title}
-                      className="rounded-2xl border border-border bg-surface p-4"
+                      className="rounded-2xl border border-border bg-surface p-3.5 sm:p-4"
                     >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                           <span
-                            className={`flex h-7 w-7 items-center justify-center rounded-full font-mono text-xs font-semibold ${
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold sm:h-7 sm:w-7 sm:text-xs ${
                               idx === 0
                                 ? 'bg-ember text-white'
                                 : 'bg-sand-deep text-forest'
@@ -178,11 +178,11 @@ export function InteractiveStage() {
                           >
                             0{idx + 1}
                           </span>
-                          <span className="text-sm font-semibold text-forest sm:text-base">
+                          <span className="truncate text-sm font-semibold text-forest sm:text-base">
                             {match.title}
                           </span>
                         </div>
-                        <span className="font-mono text-sm font-semibold text-ember">
+                        <span className="shrink-0 font-mono text-xs font-semibold text-ember sm:text-sm">
                           {match.matchPercent}%
                         </span>
                       </div>
@@ -201,39 +201,41 @@ export function InteractiveStage() {
             )}
 
             {activeStage === 'identity' && (
-              <div className="rounded-2xl border border-border bg-surface p-6">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-forest text-lg font-bold text-ochre">
+              <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-forest text-base font-bold text-ochre sm:h-14 sm:w-14 sm:text-lg">
                       AO
                     </div>
-                    <div>
-                      <p className="text-base font-bold text-forest">Amara Okafor</p>
-                      <p className="text-xs text-ink-muted">Lagos · Early-Career</p>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-forest sm:text-base">
+                        Amara Okafor
+                      </p>
+                      <p className="truncate text-xs text-ink-muted">Lagos · Early-Career</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-sage px-3 py-1 text-xs font-semibold text-forest">
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-sage px-3 py-1 text-xs font-semibold text-forest">
+                    <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     Path Locked
                   </span>
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-sand p-4">
-                    <p className="text-[11px] font-medium text-ink-subtle uppercase">
+                <div className="mt-5 grid grid-cols-1 gap-2.5 sm:mt-6 sm:grid-cols-2 sm:gap-3">
+                  <div className="rounded-xl bg-sand p-3.5 sm:p-4">
+                    <p className="text-[11px] font-medium tracking-wide text-ink-subtle uppercase">
                       Selected Track
                     </p>
                     <p className="mt-1 text-sm font-semibold text-forest">Product Strategy</p>
                   </div>
-                  <div className="rounded-xl bg-sand p-4">
-                    <p className="text-[11px] font-medium text-ink-subtle uppercase">
+                  <div className="rounded-xl bg-sand p-3.5 sm:p-4">
+                    <p className="text-[11px] font-medium tracking-wide text-ink-subtle uppercase">
                       Readiness
                     </p>
                     <p className="mt-1 text-sm font-semibold text-ember">Entry-Level Ready</p>
                   </div>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2">
                   {['User Research', 'SQL', 'Product Specs', 'Market Sizing', 'Roadmapping'].map(
                     (skill) => (
                       <span
@@ -260,7 +262,7 @@ export function InteractiveStage() {
                         onClick={() => {
                           setTrackFilter(track);
                         }}
-                        className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 ${
                           active
                             ? 'bg-ember text-white'
                             : 'bg-surface text-ink-muted hover:text-forest'
@@ -276,27 +278,27 @@ export function InteractiveStage() {
                   {visibleRoles.map((role) => (
                     <div
                       key={role.id}
-                      className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface px-4 py-3.5 transition-colors hover:border-ember/50"
+                      className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-3.5 py-3 transition-colors hover:border-ember/50 sm:px-4 sm:py-3.5"
                     >
-                      <div>
-                        <p className="text-sm font-semibold text-forest">{role.role}</p>
-                        <div className="mt-0.5 flex items-center gap-2 text-xs text-ink-muted">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-forest">{role.role}</p>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
                           <span className="font-medium text-ink">{role.company}</span>
                           <span aria-hidden="true">·</span>
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3 w-3 text-ember" aria-hidden="true" />
+                            <MapPin className="h-3 w-3 shrink-0 text-ember" aria-hidden="true" />
                             {role.city}
                           </span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex shrink-0 items-center gap-2.5">
                         <span className="hidden rounded-full bg-sand-deep px-2.5 py-1 text-[11px] font-medium text-forest sm:inline-block">
                           {formatRoleType(role.type)}
                         </span>
                         <a
                           href="#start"
                           aria-label={`Explore ${role.role} at ${role.company}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-sand text-forest transition-colors group-hover:bg-ember group-hover:text-white"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sand text-forest transition-colors group-hover:bg-ember group-hover:text-white"
                         >
                           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         </a>
