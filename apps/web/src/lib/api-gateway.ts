@@ -68,7 +68,7 @@ class DemoApiGateway implements AfrciqApiGateway {
 
   public async login(payload: LoginRequest): Promise<GatewayResult<AuthenticatedUser>> {
     await delay(300);
-    const localName = payload.email.split('@')[0] ?? 'AFRCIQ Member';
+    const localName = payload.email.split('@')[0] ?? 'Africiq Member';
     return {
       ok: true,
       data: {

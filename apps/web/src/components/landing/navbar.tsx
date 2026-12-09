@@ -24,7 +24,7 @@ export function Navbar() {
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#" className="flex items-center gap-2.5 focus:outline-none">
           <AfrciqMark size={32} variant="forest" />
-          <span className="text-lg font-bold tracking-tight text-forest">AFRCIQ</span>
+          <span className="text-lg font-bold tracking-tight text-forest">Africiq</span>
         </a>
 
         <nav className="hidden items-center gap-9 md:flex" aria-label="Primary navigation">

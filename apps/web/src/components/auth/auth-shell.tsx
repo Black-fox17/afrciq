@@ -24,7 +24,7 @@ export function AuthShell({
       <header className="mx-auto flex w-full max-w-md items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 focus:outline-none">
           <AfrciqMark size={30} variant="forest" />
-          <span className="text-base font-bold tracking-tight text-forest">AFRCIQ</span>
+          <span className="text-base font-bold tracking-tight text-forest">Africiq</span>
         </Link>
         <Link href="/" className="text-xs font-medium text-ink-muted hover:text-forest">
           Back home
@@ -50,7 +50,7 @@ export function AuthShell({
       </main>
 
       <footer className="mx-auto w-full max-w-md text-center text-xs text-ink-subtle">
-        AFRCIQ · By Job Up Career Consulting
+        Africiq · By Job Up Career Consulting
       </footer>
     </div>
   );

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'AFRCIQ — Find Your Career. Own Your Direction.',
+  title: 'Africiq — Find Your Career. Own Your Direction.',
   description:
     'Career clarity, structured professional identity, and curated opportunities for Africa’s rising talent.',
   icons: {

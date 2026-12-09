@@ -86,7 +86,7 @@ export function InteractiveStage() {
           <div
             className="mt-5 grid grid-cols-3 gap-1.5 rounded-2xl bg-white/[0.06] p-1.5 sm:mt-7 lg:mt-8 lg:flex lg:flex-col lg:gap-3 lg:bg-transparent lg:p-0"
             role="tablist"
-            aria-label="AFRCIQ experience stages"
+            aria-label="Africiq experience stages"
           >
             {STAGE_TABS.map((tab) => {
               const isSelected = tab.key === activeStage;

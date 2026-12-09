@@ -181,7 +181,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
           <div className="flex items-center gap-2.5">
             <AfrciqMark size={24} variant="forest" />
-            <span className="text-sm font-bold text-forest">AFRCIQ</span>
+            <span className="text-sm font-bold text-forest">Africiq</span>
             <span className="text-xs text-ink-subtle">· By Job Up Career Consulting</span>
           </div>
 

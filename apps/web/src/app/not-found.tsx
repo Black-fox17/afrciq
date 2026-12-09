@@ -13,7 +13,7 @@ export default function NotFound() {
         href="/"
         className="mt-6 inline-flex items-center rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ember-hover"
       >
-        Back to AFRCIQ
+        Back to Africiq
       </Link>
     </main>
   );

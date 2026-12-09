@@ -105,7 +105,7 @@ export default function AssessmentPage() {
       <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-5 py-6 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5 focus:outline-none">
           <AfrciqMark size={30} variant="forest" />
-          <span className="text-base font-bold tracking-tight text-forest">AFRCIQ</span>
+          <span className="text-base font-bold tracking-tight text-forest">Africiq</span>
         </Link>
 
         {!result && questions.length > 0 && (

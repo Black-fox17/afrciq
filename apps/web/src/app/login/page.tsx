@@ -44,7 +44,7 @@ export default function LoginPage() {
     <AuthShell
       title="Welcome back"
       subtitle="Sign in to continue your career journey."
-      footerText="New to AFRCIQ?"
+      footerText="New to Africiq?"
       footerLinkLabel="Create an account"
       footerLinkHref="/signup"
     >
