@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import { ArrowRight, Check, Compass, MapPin, Sparkles } from 'lucide-react';
 import { AfrciqMark } from '@/components/brand/afrciq-mark';
 import { InteractiveStage } from '@/components/landing/interactive-stage';
 import { Navbar } from '@/components/landing/navbar';
+import { TransitionLink } from '@/components/motion/page-transition';
 
 export default function HomePage() {
   return (
@@ -115,13 +115,13 @@ export default function HomePage() {
               </p>
 
               <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-                <Link
+                <TransitionLink
                   href="/signup"
-                  className="inline-flex items-center gap-2 rounded-full bg-ember px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_-8px_rgba(224,90,43,0.6)] transition-all hover:-translate-y-0.5 hover:bg-ember-hover active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 rounded-full bg-ember px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_-8px_rgba(224,90,43,0.6)] transition-all hover:-translate-y-0.5 hover:bg-ember-hover active:scale-[0.97]"
                 >
                   Start free assessment
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                </TransitionLink>
                 <a
                   href="#experience"
                   className="rounded-full border border-border-strong bg-surface px-6 py-3.5 text-sm font-semibold text-forest transition-colors hover:border-forest"
@@ -150,8 +150,13 @@ export default function HomePage() {
         </section>
 
         {/* Interactive Product Experience Stage */}
-        <section id="experience" className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-          <InteractiveStage />
+        <section
+          id="experience"
+          className="mx-auto max-w-6xl scroll-mt-20 px-5 py-12 sm:px-8 sm:py-16"
+        >
+          <div id="opportunities" className="scroll-mt-20">
+            <InteractiveStage />
+          </div>
         </section>
 
         {/* Warm Radiant Closing CTA (Nixtio warmth inspiration) */}
@@ -164,13 +169,13 @@ export default function HomePage() {
               Take the 4-minute assessment and unlock your top career paths.
             </p>
             <div className="mt-8">
-              <Link
+              <TransitionLink
                 href="/signup"
-                className="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-semibold text-sand shadow-lg transition-all hover:-translate-y-0.5 hover:bg-forest-soft active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-semibold text-sand shadow-lg transition-all hover:-translate-y-0.5 hover:bg-forest-soft active:scale-[0.97]"
               >
                 Create free account
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </TransitionLink>
             </div>
           </div>
         </section>

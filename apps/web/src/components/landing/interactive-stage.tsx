@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, MapPin, Sparkles } from 'lucide-react';
 import type { OpportunityType } from '@afrciq/contracts';
 import {
@@ -63,6 +63,26 @@ export function InteractiveStage() {
   const [activeStage, setActiveStage] = useState<StageKey>('clarity');
   const [personaId, setPersonaId] = useState<PersonaOption['id']>('student');
   const [trackFilter, setTrackFilter] = useState<CareerTrackFilter>('All');
+
+  useEffect(() => {
+    function handleSelectStage(event: Event): void {
+      if (event instanceof CustomEvent) {
+        const detail = event.detail;
+        if (detail === 'clarity' || detail === 'identity' || detail === 'direction') {
+          setActiveStage(detail);
+        }
+      }
+    }
+
+    if (window.location.hash === '#opportunities') {
+      setActiveStage('direction');
+    }
+
+    window.addEventListener('africiq:select-stage', handleSelectStage);
+    return () => {
+      window.removeEventListener('africiq:select-stage', handleSelectStage);
+    };
+  }, []);
 
   const activePersona =
     PERSONA_OPTIONS.find((item) => item.id === personaId) ?? PERSONA_OPTIONS[0];
@@ -254,7 +274,7 @@ export function InteractiveStage() {
             )}
 
             {activeStage === 'direction' && (
-              <div id="opportunities">
+              <div>
                 <div className="flex flex-wrap gap-1.5">
                   {TRACK_FILTERS.map((track) => {
                     const active = track === trackFilter;
