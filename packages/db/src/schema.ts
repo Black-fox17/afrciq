@@ -107,10 +107,26 @@ export const sessions = pgTable(
   ],
 );
 
+export const assessmentSubmissions = pgTable(
+  'assessment_submissions',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    engineVersion: varchar('engine_version', { length: 64 }).notNull(),
+    answersJson: text('answers_json').notNull(),
+    recommendationsJson: text('recommendations_json').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('idx_assessment_submissions_user_time').on(table.userId, table.createdAt)],
+);
+
 export const schema = {
   users,
   sessions,
   careerPaths,
   opportunities,
   analyticsEvents,
+  assessmentSubmissions,
 };

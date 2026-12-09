@@ -13,7 +13,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ['@afrciq/contracts'],
+  transpilePackages: ['@afrciq/contracts', '@afrciq/clarity-engine'],
   async headers() {
     return [
       {

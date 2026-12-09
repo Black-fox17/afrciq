@@ -55,3 +55,24 @@ export {
   type LoginRequest,
   type SignupRequest,
 } from './auth.js';
+
+export {
+  AssessmentAnswerSchema,
+  AssessmentOptionSchema,
+  AssessmentQuestionSchema,
+  CareerPathSlugSchema,
+  CareerRecommendationSchema,
+  ClarityDimensionSchema,
+  ClarityQuestionsResponseSchema,
+  ClarityResultSchema,
+  SubmitAssessmentRequestSchema,
+  type AssessmentAnswer,
+  type AssessmentOption,
+  type AssessmentQuestion,
+  type CareerPathSlug,
+  type CareerRecommendation,
+  type ClarityDimension,
+  type ClarityQuestionsResponse,
+  type ClarityResult,
+  type SubmitAssessmentRequest,
+} from './clarity.js';

@@ -130,7 +130,10 @@ export function InteractiveStage() {
 
         {/* Right visual product stage */}
         <div className="lg:col-span-8">
-          <div className="rounded-2xl bg-sand p-4 text-ink shadow-xl sm:rounded-3xl sm:p-7">
+          <div
+            key={activeStage}
+            className="animate-stage-swap rounded-2xl bg-sand p-4 text-ink shadow-xl sm:rounded-3xl sm:p-7"
+          >
             {activeStage === 'clarity' && activePersona && (
               <div>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

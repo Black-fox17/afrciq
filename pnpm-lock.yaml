@@ -32,6 +32,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@afrciq/clarity-engine':
+        specifier: workspace:*
+        version: link:../../packages/clarity-engine
       '@afrciq/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -87,6 +90,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@afrciq/clarity-engine':
+        specifier: workspace:*
+        version: link:../../packages/clarity-engine
       '@afrciq/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -121,6 +127,19 @@ importers:
       tailwindcss:
         specifier: ^4.1.4
         version: 4.3.5
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.1.1
+        version: 3.2.7(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)
+
+  packages/clarity-engine:
+    dependencies:
+      '@afrciq/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
       typescript:
         specifier: ^5.8.3
         version: 5.9.3

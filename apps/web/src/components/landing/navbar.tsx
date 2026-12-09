@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AfrciqMark } from '@/components/brand/afrciq-mark';
@@ -39,18 +40,18 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          <a
+          <Link
             href="/login"
             className="text-sm font-medium text-forest transition-colors hover:text-ember"
           >
             Sign in
-          </a>
-          <a
+          </Link>
+          <Link
             href="/signup"
-            className="rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_-6px_rgba(224,90,43,0.55)] transition-all hover:-translate-y-0.5 hover:bg-ember-hover"
+            className="rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_-6px_rgba(224,90,43,0.55)] transition-all hover:-translate-y-0.5 hover:bg-ember-hover active:scale-[0.98]"
           >
             Get started
-          </a>
+          </Link>
         </div>
 
         <button
@@ -81,15 +82,15 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a
+            <Link
               href="/signup"
               onClick={() => {
                 setMobileMenuOpen(false);
               }}
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-ember px-5 py-3 text-sm font-semibold text-white"
+              className="mt-2 inline-flex items-center justify-center rounded-full bg-ember px-5 py-3 text-sm font-semibold text-white transition-transform active:scale-[0.98]"
             >
               Get started
-            </a>
+            </Link>
           </nav>
         </div>
       )}

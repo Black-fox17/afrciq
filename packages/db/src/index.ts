@@ -9,6 +9,7 @@ export {
 
 export {
   analyticsEvents,
+  assessmentSubmissions,
   careerPaths,
   experienceLevelEnum,
   opportunities,

@@ -12,6 +12,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
+    "@afrciq/clarity-engine": "workspace:*",
     "@afrciq/contracts": "workspace:*",
     "@afrciq/db": "workspace:*",
     "@afrciq/event-bus": "workspace:*",
